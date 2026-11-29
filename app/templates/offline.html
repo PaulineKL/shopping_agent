@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Offline · {{ app_name }}{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>You are offline</h1>
+  <p class="muted">Searches keep running on the server. Results will be here when you reconnect.</p>
+  <button type="button" class="btn block" id="retry">Try again</button>
+</section>
+{% endblock %}

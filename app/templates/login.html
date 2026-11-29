@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Sign in · {{ app_name }}{% endblock %}
+{% block body_class %}auth{% endblock %}
+{% block nav %}{% endblock %}
+{% block content %}
+<section class="card auth-card">
+  <h1>Sign in</h1>
+  {% if request.query_params.get("expired") %}
+    <p class="notice error" role="status">That link has expired or was already used. Request a new one.</p>
+  {% endif %}
+
+  <button type="button" class="btn primary block" id="passkey-login"{% if not has_passkey %} hidden{% endif %}>
+    Sign in with passkey
+  </button>
+  <p id="passkey-status" class="muted small" role="status"></p>
+
+  <details class="fallback"{% if not has_passkey %} open{% endif %}>
+    <summary>Email me a sign-in link</summary>
+    <form hx-post="/auth/magic" hx-target="#magic-status" hx-swap="innerHTML" class="stack">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+      <button class="btn block" type="submit">Send link</button>
+    </form>
+    <div id="magic-status"></div>
+  </details>
+  {% if not owner_set %}
+    <p class="notice error">OWNER_EMAIL is not set on the server. Email sign-in is disabled.</p>
+  {% endif %}
+</section>
+{% endblock %}

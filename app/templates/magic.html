@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Sign in · {{ app_name }}{% endblock %}
+{% block body_class %}auth{% endblock %}
+{% block nav %}{% endblock %}
+{% block content %}
+<section class="card auth-card">
+  {% if valid %}
+    <h1>Confirm sign in</h1>
+    <p>Tap to finish signing in on this device.</p>
+    <form method="post" action="/auth/magic/{{ token }}">
+      <button class="btn primary block" type="submit">Sign in</button>
+    </form>
+  {% else %}
+    <h1>Link expired</h1>
+    <p>This link has expired or was already used.</p>
+    <a class="btn block" href="/login">Back to sign in</a>
+  {% endif %}
+</section>
+{% endblock %}

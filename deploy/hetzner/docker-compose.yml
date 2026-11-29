@@ -1,0 +1,33 @@
+# Hetzner (or any VPS): app + Caddy for automatic HTTPS.
+services:
+  app:
+    build: ../..
+    restart: unless-stopped
+    env_file: ../../.env
+    environment:
+      DATA_DIR: /data
+      PORT: "8080"
+    volumes:
+      - ./data:/data
+    shm_size: "512mb"   # Chromium needs more than Docker's 64 MB default
+    expose:
+      - "8080"
+
+  caddy:
+    image: caddy:2.10
+    restart: unless-stopped
+    depends_on: [app]
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in deploy/hetzner/.env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

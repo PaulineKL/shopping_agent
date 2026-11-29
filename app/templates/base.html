@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f3a34">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Shopping">
+  <meta name="htmx-config" content='{"includeIndicatorStyles": false}'>
+  <title>{% block title %}{{ app_name }}{% endblock %}</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/static/icons/favicon-32.png" type="image/png">
+  <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/static/app.css?v={{ version }}">
+  <script src="/static/htmx.min.js?v={{ version }}" defer></script>
+  <script src="/static/app.js?v={{ version }}" defer></script>
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <header class="topbar">
+    <a class="brand" href="/">{{ app_name }}</a>
+    <span id="net-status" class="net-status" hidden>Offline</span>
+  </header>
+  <main class="content">
+    {% block content %}{% endblock %}
+  </main>
+  {% block nav %}
+  <nav class="tabbar" aria-label="Main">
+    {% set tabs = [("search", "/", "Search"), ("watchlist", "/watchlist", "Watchlist"), ("history", "/history", "History"), ("profile", "/profile", "Profile"), ("settings", "/settings", "Settings")] %}
+    {% for key, href, label in tabs %}
+      <a href="{{ href }}" class="tab{% if active == key %} active{% endif %}"{% if active == key %} aria-current="page"{% endif %}>
+        <span class="tab-icon tab-icon-{{ key }}" aria-hidden="true"></span>{{ label }}
+      </a>
+    {% endfor %}
+  </nav>
+  {% endblock %}
+</body>
+</html>

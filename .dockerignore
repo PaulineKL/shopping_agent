@@ -1,0 +1,10 @@
+.git
+.venv
+data
+tests
+docs
+**/__pycache__
+.pytest_cache
+.env
+*.db
+.sandbox-ca.crt
